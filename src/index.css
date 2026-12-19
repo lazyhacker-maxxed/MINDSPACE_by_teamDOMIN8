@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --ms-canvas: #4a4d44;
+    --ms-surface: rgba(244, 243, 236, 0.84);
+    --ms-surface-strong: rgba(246, 245, 239, 0.92);
+    --ms-border: rgba(34, 48, 36, 0.16);
+    --ms-border-top: rgba(255, 255, 255, 0.65);
+    --ms-ink: #1e2d21;
+    --ms-ink-muted: rgba(30, 45, 33, 0.72);
+    --ms-accent: #3d5a42;
+    --ms-accent-soft: rgba(61, 90, 66, 0.14);
+    --ms-accent-ink: #f5f3ec;
+    --ms-track: rgba(45, 64, 48, 0.2);
+    --ms-shadow: 0 20px 50px -20px rgba(14, 22, 15, 0.42), 0 4px 16px -6px rgba(14, 22, 15, 0.2);
+    --ms-cursor-glow: rgba(182, 214, 174, 0.28);
+    --ms-ripple: rgba(206, 228, 198, 0.48);
+  }
+
+  .dark {
+    --ms-canvas: #0b140e;
+    --ms-surface: rgba(15, 26, 19, 0.76);
+    --ms-surface-strong: rgba(17, 30, 22, 0.90);
+    --ms-border: rgba(188, 214, 186, 0.16);
+    --ms-border-top: rgba(214, 236, 212, 0.18);
+    --ms-ink: #e4ece2;
+    --ms-ink-muted: rgba(216, 228, 214, 0.72);
+    --ms-accent: #8fb18d;
+    --ms-accent-soft: rgba(143, 177, 141, 0.18);
+    --ms-accent-ink: #0f1a13;
+    --ms-track: rgba(196, 220, 194, 0.22);
+    --ms-shadow: 0 24px 60px -20px rgba(2, 6, 3, 0.65), 0 6px 20px -8px rgba(2, 6, 3, 0.45);
+    --ms-cursor-glow: rgba(142, 194, 146, 0.26);
+    --ms-ripple: rgba(162, 212, 164, 0.44);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--ms-canvas);
+    color: var(--ms-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-glass {
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-border);
+  border-top-color: var(--ms-border-top);
+  box-shadow: var(--ms-shadow);
+  transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ms-glass-strong {
+  background: var(--ms-surface-strong);
+  border: 1px solid var(--ms-border);
+  border-top-color: var(--ms-border-top);
+  box-shadow: var(--ms-shadow);
+  transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Enable real frosted blur on hardware-accelerated browsers; keep fast translucent glass on software WebGL */
+html:not(.sw-gl) .ms-glass,
+html:not(.sw-gl) .ms-glass-strong {
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* Custom botanical range slider */
+.ms-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--ms-accent) 0%,
+    var(--ms-accent) var(--slider-pct, 0%),
+    var(--ms-track) var(--slider-pct, 0%),
+    var(--ms-track) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.ms-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ms-accent);
+  border: 2px solid var(--ms-surface-strong);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ms-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.ms-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ms-accent);
+  border: 2px solid var(--ms-surface-strong);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ms-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--ms-accent-soft);
+}
+
+/* Gentle panel entrance */
+@keyframes ms-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ms-panel-enter {
+  animation: ms-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Keep SylvaHero iframe transparent to pointer events so the flashlight cursor & pointer tracking cover 100% of the page */
+.ms-sylva-host,
+.ms-sylva-host iframe {
+  pointer-events: none !important;
+}
+
+/* Hide default cursor on desktop only when Night Mode flashlight cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  html.ms-hide-cursor,
+  html.ms-hide-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Calming sage cursor animations */
+@keyframes ms-breath {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+.ms-cursor-breath {
+  animation: ms-breath 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@keyframes ms-ripple {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.18);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(2.9);
+    opacity: 0;
+  }
+}
+
+.ms-cursor-ripple {
+  animation: ms-ripple 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ms-cursor-ripple-echo {
+  animation: ms-ripple 1250ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+  opacity: 0;
+}
+
+/* Subtle custom scrollbar inside panels */
+.ms-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ms-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ms-scroll::-webkit-scrollbar-thumb {
+  background: var(--ms-track);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-panel-enter,
+  .ms-cursor-breath,
+  .ms-cursor-ripple,
+  .ms-cursor-ripple-echo {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

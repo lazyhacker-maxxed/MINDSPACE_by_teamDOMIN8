@@ -1,0 +1,6 @@
+{
+  "name": "MindSpace",
+  "description": "A serene botanical mood and study-focus sanctuary with an interactive 3D living forest, ambient soundscapes, daily habits, notes, and a focus timer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
